@@ -35,15 +35,15 @@ header.header [data-open-modal],
 }
 
 header.header [data-open-modal] {
-  height: 2rem;
-  border-color: #777;
+  margin-inline-start: auto;
+  font-size: 1.25rem;
 }
 
-header.header [data-open-modal] > kbd {
-  background-color: var(--navbar-bg);
-  color: #fff;
+header.header [data-open-modal] > :is(span, kbd) {
+  display: none;
 }
 
+header.header [data-open-modal],
 .theme-toggle {
   display: grid;
   place-items: center;
