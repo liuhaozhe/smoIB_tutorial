@@ -1,5 +1,9 @@
 ---
+import tutorialLogo from '../assets/smoIB-Tutorial-transparent.svg?url';
+
 const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
 ---
 
-<a class="site-title" href={siteTitleHref} translate="no">{siteTitle} Tutorial</a>
+<a class="site-title" href={siteTitleHref} translate="no">
+  <img src={tutorialLogo} width="1003" height="118" alt={`${siteTitle} Tutorial`} />
+</a>
