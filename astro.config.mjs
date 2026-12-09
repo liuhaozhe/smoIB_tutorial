@@ -13,7 +13,10 @@ export default defineConfig({
       locales: { root: { label: 'English', lang: 'en' } },
       favicon: '/favicon-blue.svg',
       customCss: ['./src/styles/custom.css'],
-      components: { SiteTitle: './src/components/SiteTitle.astro' },
+      components: {
+        SiteTitle: './src/components/SiteTitle.astro',
+        ThemeSelect: './src/components/ThemeToggle.astro',
+      },
       sidebar: [
         { label: 'Overview', slug: '' },
         {

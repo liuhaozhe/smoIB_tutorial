@@ -24,7 +24,7 @@ header.header {
 }
 
 header.header [data-open-modal],
-header.header starlight-theme-select label,
+.theme-toggle,
 .sl-menu-button {
   background-color: transparent;
   color: #fff;
@@ -35,24 +35,42 @@ header.header [data-open-modal] {
   border-color: #777;
 }
 
-header.header [data-open-modal] > kbd,
-header.header starlight-theme-select option {
+header.header [data-open-modal] > kbd {
   background-color: var(--navbar-bg);
   color: #fff;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  cursor: pointer;
 }
 
 .sl-menu-button {
   box-shadow: none;
 }
 
-header.header :is([data-open-modal], select):is(:hover, :focus-visible),
+header.header :is([data-open-modal], .theme-toggle):is(:hover, :focus-visible),
 .sl-menu-button:is(:hover, :focus-visible, :has(~ :popover-open)) {
   background-color: var(--navbar-hover);
 }
 
-header.header :is(.site-title, [data-open-modal], select):focus-visible,
+header.header :is(.site-title, [data-open-modal], .theme-toggle):focus-visible,
 .sl-menu-button:focus-visible {
   outline: 2px solid currentColor;
+}
+
+@media screen and (width < 50rem) {
+  header.header { --sl-nav-gap: 0.5rem; }
+  header.header .title-wrapper { margin-inline-end: auto; }
+  header.header .right-group { display: flex; }
+  header.header .social-icons,
+  .mobile-preferences .theme-toggle { display: none; }
 }
 
 .sl-markdown-content { line-height: 1.85; }
