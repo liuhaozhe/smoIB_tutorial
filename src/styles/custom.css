@@ -1,23 +1,58 @@
 :root {
   --sl-font: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --sl-nav-height: 5.5rem;
+  --sl-nav-height: 2.8125rem;
+  --navbar-bg: #333;
+  --navbar-hover: #272727;
+}
+
+header.header {
+  background-color: var(--navbar-bg);
+  padding-block: 0;
+  border-bottom: 0;
 }
 
 .site-title {
   min-inline-size: 0;
   max-inline-size: 30rem;
-  color: var(--sl-color-text-accent);
+  color: #fff;
   text-decoration: none;
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   font-weight: 750;
   line-height: 1.3;
   letter-spacing: -0.02em;
   white-space: normal;
 }
 
-@media (min-width: 50rem) {
-  :root { --sl-nav-height: 4.5rem; }
-  .site-title { font-size: 1.5rem; }
+header.header [data-open-modal],
+header.header starlight-theme-select label,
+.sl-menu-button {
+  background-color: transparent;
+  color: #fff;
+}
+
+header.header [data-open-modal] {
+  height: 2rem;
+  border-color: #777;
+}
+
+header.header [data-open-modal] > kbd,
+header.header starlight-theme-select option {
+  background-color: var(--navbar-bg);
+  color: #fff;
+}
+
+.sl-menu-button {
+  box-shadow: none;
+}
+
+header.header :is([data-open-modal], select):is(:hover, :focus-visible),
+.sl-menu-button:is(:hover, :focus-visible, :has(~ :popover-open)) {
+  background-color: var(--navbar-hover);
+}
+
+header.header :is(.site-title, [data-open-modal], select):focus-visible,
+.sl-menu-button:focus-visible {
+  outline: 2px solid currentColor;
 }
 
 .sl-markdown-content { line-height: 1.85; }
