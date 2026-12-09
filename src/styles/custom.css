@@ -11,6 +11,10 @@ header.header {
   border-bottom: 0;
 }
 
+header.header .social-icons:empty {
+  display: none;
+}
+
 .site-title {
   min-inline-size: 0;
   max-inline-size: 30rem;
